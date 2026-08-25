@@ -29,12 +29,7 @@ app.get("/notes", async (req, res) => {
 
 app.post("/notes", async (req, res) => {
     try {
-        const { title, content } = req.body;
-
-        const note = await Note.create({
-            title,
-            content
-        });
+        const note = await Note.create(req.body);
 
         res.status(201).json({
             success: true,
@@ -52,23 +47,50 @@ app.post("/notes", async (req, res) => {
 });
 
 
-// app.put("/product/:id", (req, res) => {
-//     const { params, body } = req;
-//     const { id } = params;
+app.put("/notes/:id", async (req, res) => {
+    try {
+        const { id } = req.params;
 
-//     const updatedProducts = products.map((product) => product.id === id ? { id, ...body } : product);
-//     products = updatedProducts
+        const updatedNote = await Note.findByIdAndUpdate(
+            id,
+            req.body,
+            { new: true }
+        );
 
-//     res.send(updatedProducts);
-// })
+        res.status(200).json({
+            success: true,
+            data: updatedNote,
+            message: "Note updated successfully"
+        });
 
-// app.delete("/product/:id", (req, res) => {
-//     const { id } = req.params;
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            data: null,
+            message: "Failed to update note"
+        });
+    }
+});
 
-//     const updatedProducts = products.filter((product) => product.id !== id);
-//     products = updatedProducts;
+app.delete("/notes/:id", async (req, res) => {
+    try {
+        const { id } = req.params;
 
-//     res.send(updatedProducts);
-// })
+        const deletedNote = await Note.findByIdAndDelete(id);
+
+        res.status(200).json({
+            success: true,
+            data: deletedNote,
+            message: "Note deleted successfully"
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            data: null,
+            message: "Failed to delete note"
+        });
+    }
+});
 
 module.exports = app;
