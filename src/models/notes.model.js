@@ -7,6 +7,6 @@ const noteSchema = new mongoose.Schema({
     content: { type: String, required: true },
 });
 
-const Note = mongoose.model("Note", noteSchema);
+const NotesModel = mongoose.model("notes", noteSchema);
 
-module.exports = Note;
+module.exports = NotesModel;

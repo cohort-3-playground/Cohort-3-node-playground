@@ -1,7 +1,7 @@
 // App.js defines APIs
 
 const express = require("express");
-const Note = require("./models/note.model");
+const NotesModel = require("./models/notes.model");
 
 const app = express();
 
@@ -9,7 +9,7 @@ app.use(express.json());
 
 app.get("/notes", async (req, res) => {
     try {
-        const notes = await Note.find();
+        const notes = await NotesModel.find();
 
         res.status(200).json({
             success: true,
@@ -29,7 +29,7 @@ app.get("/notes", async (req, res) => {
 
 app.post("/notes", async (req, res) => {
     try {
-        const note = await Note.create(req.body);
+        const note = await NotesModel.create(req.body);
 
         res.status(201).json({
             success: true,
@@ -51,7 +51,7 @@ app.put("/notes/:id", async (req, res) => {
     try {
         const { id } = req.params;
 
-        const updatedNote = await Note.findByIdAndUpdate(
+        const updatedNote = await NotesModel.findByIdAndUpdate(
             id,
             req.body,
             { new: true }
@@ -76,7 +76,7 @@ app.delete("/notes/:id", async (req, res) => {
     try {
         const { id } = req.params;
 
-        const deletedNote = await Note.findByIdAndDelete(id);
+        const deletedNote = await NotesModel.findByIdAndDelete(id);
 
         res.status(200).json({
             success: true,
