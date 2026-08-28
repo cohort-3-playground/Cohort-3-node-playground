@@ -59,10 +59,10 @@ const updateNotes = async (req, res) => {
 }
 
 const deleteNotes = async (req, res) => {
-    const { params } = body;
+    const { params } = req;
 
     try {
-        const deletedNote = await findByIdAndDelete(params.id);
+        const deletedNote = await NotesModel.findByIdAndDelete(params.id);
         res.status(200).json({
             success: true,
             data: deletedNote,

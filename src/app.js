@@ -2,6 +2,8 @@ const express = require('express');
 const { getNotes, createNotes, updateNotes, deleteNotes } = require("./controllers/notes.controller");
 const app = express();
 
+app.use(express.json());
+
 // GET
 app.get("/notes", getNotes)
 
@@ -12,7 +14,7 @@ app.post("/notes", createNotes)
 app.put("/notes/:id", updateNotes)
 
 // DELETE
-app.delete("/notes", deleteNotes)
+app.delete("/notes/:id", deleteNotes)
 
 module.exports = app;
 
