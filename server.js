@@ -1,12 +1,7 @@
-const http = require("http");
-const PORT = 3000;
+require('dotenv').config();
+const app = require('./src/app');
+const PORT = process.env.PORT;
 
-const server = http.createServer((req, res) => {
-    if (req.url === "/") res.end("Home endpoint");
-    if (req.url === "/products") res.end("Product endpoint");
-    if (req.url === "/users") res.end("Users endpoint");
-})
-
-server.listen(PORT, () => {
+app.listen(PORT, () => {
     console.log(`Server is  running at PORT: ${PORT}`)
 })

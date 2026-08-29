@@ -1,0 +1,32 @@
+AEP Roadmap: 10% things to cover 90% things
+-------------------------------------------
+
+1. AEP Fundamentals                 ✅
+        ↓
+2. XDM                              ✅
+        ↓
+3. Schema Creation                  ✅
+        ↓
+4. Dataset Creation                 ✅
+        ↓
+5. Data Ingestion                   ✅
+   JSON / CSV
+   SFTP / S3                        ✅
+        ↓
+6. Query Service / SQL              ✅
+        ↓
+7. Data Profiling & Data Quality    ✅
+        ↓
+8. Identity Service                 ✅
+        ↓
+9. Real-Time Customer Profile       ✅
+        ↓
+10. Segmentation                    ✅
+        ↓
+11. Destinations                    ✅
+        ↓
+12. Data Governance                 ✅
+        ↓
+13. Troubleshooting                 
+        ↓
+14. Real AEP Project               
