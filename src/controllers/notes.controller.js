@@ -39,7 +39,8 @@ const updateNotes = async (req, res) => {
     try {
         const { params, body } = req;
         const { id } = params;
-        const updatedNote = await NotesModel.findByIdAndUpdate(id, body, { new: true });
+        // Using returnDocument: 'after' instead of new: true because here we are using mongoose verion of 9.9.4 in which new: true is deprecated
+        const updatedNote = await NotesModel.findByIdAndUpdate(id, body, { returnDocument: 'after' });
         res.status(200).json({
             success: true,
             data: updatedNote,
