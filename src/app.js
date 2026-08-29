@@ -20,8 +20,8 @@ app.get("/notes", async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            data: null,
-            message: "Failed to fetch notes"
+            error: error,
+            message: "Internal server error"
         });
     }
 });
@@ -40,8 +40,8 @@ app.post("/notes", async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            data: null,
-            message: "Failed to create note"
+            error: error,
+            message: "Internal server error"
         });
     }
 });
@@ -66,8 +66,8 @@ app.put("/notes/:id", async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            data: null,
-            message: "Failed to update note"
+            error: error,
+            message: "Internal server error"
         });
     }
 });
@@ -87,8 +87,8 @@ app.delete("/notes/:id", async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            data: null,
-            message: "Failed to delete note"
+            error: error,
+            message: "Internal server error"
         });
     }
 });
