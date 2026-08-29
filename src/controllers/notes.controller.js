@@ -12,7 +12,7 @@ const getNotes = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            data: null,
+            error: error,
             message: "Internal server error"
         })
     }
@@ -31,7 +31,7 @@ const createNotes = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            data: null,
+            error: error,
             message: "Internal server error"
         })
     }
@@ -52,7 +52,7 @@ const updateNotes = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            data: null,
+            error: error,
             message: "Internal server error"
         })
     }
@@ -71,7 +71,7 @@ const deleteNotes = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            data: null,
+            error: error,
             message: "Internal server error"
         })
     }
